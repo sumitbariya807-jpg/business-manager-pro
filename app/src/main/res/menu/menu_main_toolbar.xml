@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shown on the five main tabs -->
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item android:id="@+id/action_customers" android:icon="@drawable/ic_people"
+        android:title="@string/menu_customers" app:iconTint="?attr/colorOnPrimary" app:showAsAction="always" />
+    <item android:id="@+id/action_pending_payments" android:title="@string/menu_pending_payments" app:showAsAction="never" />
+    <item android:id="@+id/action_payments" android:title="@string/menu_payments" app:showAsAction="never" />
+    <item android:id="@+id/action_suppliers" android:title="@string/menu_suppliers" app:showAsAction="never" />
+    <item android:id="@+id/action_inventory" android:title="@string/menu_inventory" app:showAsAction="never" />
+    <item android:id="@+id/action_business_profile" android:title="@string/menu_business_profile" app:showAsAction="never" />
+    <item android:id="@+id/action_settings" android:title="@string/menu_settings" app:showAsAction="never" />
+    <item android:id="@+id/action_backup" android:title="@string/menu_backup" app:showAsAction="never" />
+</menu>

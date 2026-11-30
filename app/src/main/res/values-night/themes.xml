@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Same theme for night mode; colours switch automatically through values-night/colors.xml -->
+    <style name="Theme.BusinessManagerPro" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/bm_navy</item>
+        <item name="colorOnPrimary">@color/bm_on_primary</item>
+        <item name="colorPrimaryContainer">@color/bm_navy_container</item>
+        <item name="colorOnPrimaryContainer">@color/bm_on_surface</item>
+        <item name="colorSecondary">@color/bm_green</item>
+        <item name="colorOnSecondary">@color/black</item>
+        <item name="colorSecondaryContainer">@color/bm_green_container</item>
+        <item name="colorOnSecondaryContainer">@color/bm_on_surface</item>
+        <item name="colorTertiary">@color/bm_green</item>
+        <item name="android:colorBackground">@color/bm_background</item>
+        <item name="colorSurface">@color/bm_surface</item>
+        <item name="colorOnSurface">@color/bm_on_surface</item>
+        <item name="colorOnSurfaceVariant">@color/bm_text_secondary</item>
+        <item name="colorOutline">@color/bm_card_stroke</item>
+        <item name="colorError">@color/bm_negative</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+</resources>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 108dp adaptive icon foreground: ledger card with a green growth bar -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path android:fillColor="#FFFFFF"
+        android:pathData="M36,32h36a4,4 0,0 1,4 4v36a4,4 0,0 1,-4 4H36a4,4 0,0 1,-4 -4V36a4,4 0,0 1,4 -4z" />
+    <path android:fillColor="#0B2545" android:pathData="M41,62h6v8h-6z" />
+    <path android:fillColor="#0B2545" android:pathData="M51,54h6v16h-6z" />
+    <path android:fillColor="#2E9E6B" android:pathData="M61,44h6v26h-6z" />
+    <path android:fillColor="#2E9E6B" android:pathData="M40,40h14v3H40z" />
+</vector>

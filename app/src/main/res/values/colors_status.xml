@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Status pill backgrounds -->
+    <color name="bm_pill_green">#D6F3E4</color>
+    <color name="bm_pill_red">#FDE2E1</color>
+    <color name="bm_pill_amber">#FFF0D6</color>
+    <color name="bm_pill_grey">#E8ECF2</color>
+    <color name="bm_pill_blue">#DCE6F5</color>
+</resources>

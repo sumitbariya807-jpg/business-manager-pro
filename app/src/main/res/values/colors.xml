@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Brand: navy blue + subtle green (light theme) -->
+    <color name="bm_navy">#0B2545</color>
+    <color name="bm_navy_light">#13315C</color>
+    <color name="bm_green">#2E9E6B</color>
+    <color name="bm_green_container">#D6F3E4</color>
+    <color name="bm_navy_container">#DCE6F5</color>
+
+    <color name="bm_background">#F5F7FB</color>
+    <color name="bm_surface">#FFFFFF</color>
+    <color name="bm_on_surface">#14213D</color>
+    <color name="bm_text_secondary">#5C6B80</color>
+    <color name="bm_card_stroke">#E3E8F0</color>
+
+    <!-- Financial meaning colours -->
+    <color name="bm_positive">#1E8E5A</color>
+    <color name="bm_negative">#C62828</color>
+    <color name="bm_warning">#E08600</color>
+
+    <!-- Chart series -->
+    <color name="bm_chart_income">#2E9E6B</color>
+    <color name="bm_chart_expense">#0B2545</color>
+    <color name="bm_chart_received">#4F7CAC</color>
+
+    <color name="bm_on_primary">#FFFFFF</color>
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+</resources>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Only generated PDFs/exports and receipt photos can be shared with other apps; nothing else is exposed. -->
+<paths>
+    <cache-path name="pdfs" path="pdfs/" />
+    <cache-path name="exports" path="exports/" />
+    <files-path name="attachments" path="attachments/" />
+</paths>

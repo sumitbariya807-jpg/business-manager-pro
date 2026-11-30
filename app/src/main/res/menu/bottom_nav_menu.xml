@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Item ids MUST match the fragment ids in navigation/nav_graph.xml -->
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@+id/navigation_dashboard" android:icon="@drawable/ic_dashboard" android:title="@string/nav_dashboard" />
+    <item android:id="@+id/navigation_quotations" android:icon="@drawable/ic_quotation" android:title="@string/nav_quotations" />
+    <item android:id="@+id/navigation_invoices" android:icon="@drawable/ic_invoice" android:title="@string/nav_invoices" />
+    <item android:id="@+id/navigation_expenses" android:icon="@drawable/ic_expense" android:title="@string/nav_expenses" />
+    <item android:id="@+id/navigation_reports" android:icon="@drawable/ic_reports" android:title="@string/nav_reports" />
+</menu>

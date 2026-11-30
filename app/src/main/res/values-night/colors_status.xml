@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bm_pill_green">#12402C</color>
+    <color name="bm_pill_red">#4A1C1C</color>
+    <color name="bm_pill_amber">#4A3410</color>
+    <color name="bm_pill_grey">#26324A</color>
+    <color name="bm_pill_blue">#1E2E4A</color>
+</resources>

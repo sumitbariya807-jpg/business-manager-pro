@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item android:id="@+id/action_receipt_whatsapp" android:icon="@drawable/ic_chat"
+        android:title="@string/action_receipt_whatsapp" app:iconTint="?attr/colorOnPrimary" app:showAsAction="ifRoom" />
+    <item android:id="@+id/action_receipt_preview" android:title="@string/action_receipt_preview" app:showAsAction="never" />
+    <item android:id="@+id/action_receipt_share" android:title="@string/action_receipt_share" app:showAsAction="never" />
+    <item android:id="@+id/action_delete_payment" android:title="@string/action_delete" app:showAsAction="never" />
+</menu>

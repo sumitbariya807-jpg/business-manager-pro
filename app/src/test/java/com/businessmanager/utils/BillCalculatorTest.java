@@ -1,0 +1,75 @@
+package com.businessmanager.utils;
+
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertThrows;
+
+import com.businessmanager.utils.BillCalculator.SimpleLine;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
+
+import org.junit.Test;
+
+public class BillCalculatorTest {
+
+    /** Milan Tower items from the brief, with the Rs. 15,000 circular lighting upgrade. */
+    private static List<SimpleLine> milanTower(boolean upgradeSelected) {
+        List<SimpleLine> lines = new ArrayList<>(Arrays.asList(
+                SimpleLine.regular(500_000, 1_000),     // Kitchen setup 500 sq.ft x Rs.10
+                SimpleLine.regular(5_000, 20_000),      // Fans
+                SimpleLine.regular(50_000, 1_500),      // Chairs
+                SimpleLine.regular(4_000, 200_000),     // Coolers
+                SimpleLine.regular(15_000, 20_000),     // LED lights
+                SimpleLine.regular(2_000_000, 400),     // Carpet
+                SimpleLine.regular(12_000, 20_000),     // Tables
+                SimpleLine.regular(20_000, 25_000),     // Ceiling lighting
+                SimpleLine.regular(1_000, 300_000)));   // Transport both ways (1 lot)
+        lines.add(new SimpleLine(1_000, 1_500_000, true, upgradeSelected)); // OPTIONAL UPGRADE
+        return lines;
+    }
+
+    @Test
+    public void milanTowerWithoutUpgrade() {
+        BillCalculator.Totals t = BillCalculator.calculate(milanTower(false), 0, 0, 0, 0);
+        assertEquals(3_615_000, t.subtotalPaise);
+        assertEquals(3_615_000, t.grandTotalPaise);
+        assertEquals(1_500_000, t.optionalUnselectedPaise);
+    }
+
+    @Test
+    public void milanTowerWithUpgradeSelected() {
+        BillCalculator.Totals t = BillCalculator.calculate(milanTower(true), 0, 0, 0, 0);
+        assertEquals(5_115_000, t.grandTotalPaise);
+        assertEquals(0, t.optionalUnselectedPaise);
+    }
+
+    @Test
+    public void discountTaxTransportAndCharges() {
+        // Subtotal 10,000 - discount 1,000 = 9,000; 18% GST = 1,620; + transport 1,500 + extra 500
+        List<SimpleLine> lines = Collections.singletonList(SimpleLine.regular(10_000, 100_000));
+        BillCalculator.Totals t = BillCalculator.calculate(lines, 100_000, 1800, 150_000, 50_000);
+        assertEquals(1_000_000, t.subtotalPaise);
+        assertEquals(900_000, t.taxablePaise);
+        assertEquals(162_000, t.taxPaise);
+        assertEquals(1_262_000, t.grandTotalPaise);
+    }
+
+    @Test
+    public void taxRoundsHalfUp() {
+        assertEquals(1, BillCalculator.percentOf(5, 1000));   // 0.5 paise -> 1
+        assertEquals(0, BillCalculator.percentOf(4, 1000));   // 0.4 paise -> 0
+        assertEquals(18, BillCalculator.percentOf(100, 1800));
+    }
+
+    @Test
+    public void rejectsInvalidInput() {
+        List<SimpleLine> lines = Collections.singletonList(SimpleLine.regular(1_000, 100));
+        assertThrows(IllegalArgumentException.class, () -> BillCalculator.calculate(lines, 200, 0, 0, 0));
+        assertThrows(IllegalArgumentException.class, () -> BillCalculator.calculate(lines, -1, 0, 0, 0));
+        assertThrows(IllegalArgumentException.class, () -> BillCalculator.calculate(lines, 0, 10_001, 0, 0));
+        assertThrows(IllegalArgumentException.class, () -> BillCalculator.calculate(
+                Collections.singletonList(SimpleLine.regular(-1, 100)), 0, 0, 0, 0));
+    }
+}

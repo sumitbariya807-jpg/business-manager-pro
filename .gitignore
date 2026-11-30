@@ -1,0 +1,19 @@
+*.iml
+.gradle
+/local.properties
+/.idea
+.DS_Store
+/build
+/app/build
+/captures
+.externalNativeBuild
+.cxx
+/app/release
+*.apk
+*.aab
+# Signing keys and secrets never go to GitHub
+*.jks
+*.keystore
+keystore.properties
+# Local update packages
+update_*.zip

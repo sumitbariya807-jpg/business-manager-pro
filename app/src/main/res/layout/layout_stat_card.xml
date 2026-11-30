@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One financial tile. Included several times in fragment_dashboard.xml;
+     DashboardFragment fills label, icon and value for each include. -->
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/Widget.BM.Card"
+    android:layout_width="0dp"
+    android:layout_height="wrap_content"
+    android:layout_weight="1">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/card_padding">
+
+        <ImageView
+            android:id="@+id/stat_icon"
+            android:layout_width="@dimen/stat_icon_size"
+            android:layout_height="@dimen/stat_icon_size"
+            android:background="@drawable/bg_icon_circle"
+            android:importantForAccessibility="no"
+            android:padding="6dp"
+            android:src="@drawable/ic_revenue"
+            android:tint="@color/bm_navy" />
+
+        <TextView
+            android:id="@+id/stat_label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:textAppearance="@style/TextAppearance.BM.StatLabel" />
+
+        <TextView
+            android:id="@+id/stat_value"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:maxLines="1"
+            android:autoSizeTextType="uniform"
+            android:autoSizeMinTextSize="12sp"
+            android:autoSizeMaxTextSize="20sp"
+            android:text="Rs. 0.00"
+            android:textAppearance="@style/TextAppearance.BM.StatValue" />
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

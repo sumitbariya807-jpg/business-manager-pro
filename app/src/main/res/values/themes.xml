@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- DayNight parent: follows the system light/dark setting (or the in-app choice). -->
+    <style name="Theme.BusinessManagerPro" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/bm_navy</item>
+        <item name="colorOnPrimary">@color/bm_on_primary</item>
+        <item name="colorPrimaryContainer">@color/bm_navy_container</item>
+        <item name="colorOnPrimaryContainer">@color/bm_on_surface</item>
+        <item name="colorSecondary">@color/bm_green</item>
+        <item name="colorOnSecondary">@color/white</item>
+        <item name="colorSecondaryContainer">@color/bm_green_container</item>
+        <item name="colorOnSecondaryContainer">@color/bm_on_surface</item>
+        <item name="colorTertiary">@color/bm_green</item>
+        <item name="android:colorBackground">@color/bm_background</item>
+        <item name="colorSurface">@color/bm_surface</item>
+        <item name="colorOnSurface">@color/bm_on_surface</item>
+        <item name="colorOnSurfaceVariant">@color/bm_text_secondary</item>
+        <item name="colorOutline">@color/bm_card_stroke</item>
+        <item name="colorError">@color/bm_negative</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+
+    <!-- Rounded white card with a thin border, used for every dashboard tile -->
+    <style name="Widget.BM.Card" parent="Widget.Material3.CardView.Outlined">
+        <item name="cardCornerRadius">@dimen/card_radius</item>
+        <item name="cardBackgroundColor">@color/bm_surface</item>
+        <item name="strokeColor">@color/bm_card_stroke</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="cardElevation">0dp</item>
+    </style>
+
+    <style name="TextAppearance.BM.SectionTitle" parent="TextAppearance.Material3.TitleMedium">
+        <item name="android:textColor">@color/bm_on_surface</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="TextAppearance.BM.StatLabel" parent="TextAppearance.Material3.LabelMedium">
+        <item name="android:textColor">@color/bm_text_secondary</item>
+    </style>
+
+    <style name="TextAppearance.BM.StatValue" parent="TextAppearance.Material3.TitleLarge">
+        <item name="android:textColor">@color/bm_on_surface</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+</resources>

@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  All screens of Business Manager Pro.
+  The five bottom-navigation tabs come first; their ids must match res/menu/bottom_nav_menu.xml.
+  "Id" arguments of 0 mean "create new".
+-->
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/navigation_dashboard">
+
+    <!-- ===== Tabs ===== -->
+    <fragment
+        android:id="@+id/navigation_dashboard"
+        android:name="com.businessmanager.ui.dashboard.DashboardFragment"
+        android:label="@string/nav_dashboard"
+        tools:layout="@layout/fragment_dashboard" />
+
+    <fragment
+        android:id="@+id/navigation_quotations"
+        android:name="com.businessmanager.ui.quotation.QuotationListFragment"
+        android:label="@string/nav_quotations"
+        tools:layout="@layout/fragment_quotation_list" />
+
+    <fragment
+        android:id="@+id/navigation_invoices"
+        android:name="com.businessmanager.ui.invoice.InvoiceListFragment"
+        android:label="@string/nav_invoices"
+        tools:layout="@layout/fragment_list_screen" />
+
+    <fragment
+        android:id="@+id/navigation_expenses"
+        android:name="com.businessmanager.ui.expense.ExpenseListFragment"
+        android:label="@string/nav_expenses"
+        tools:layout="@layout/fragment_list_screen" />
+
+    <fragment
+        android:id="@+id/navigation_reports"
+        android:name="com.businessmanager.reports.ReportsFragment"
+        android:label="@string/nav_reports"
+        tools:layout="@layout/fragment_reports" />
+
+    <!-- ===== Customers ===== -->
+    <fragment
+        android:id="@+id/customerListFragment"
+        android:name="com.businessmanager.ui.customer.CustomerListFragment"
+        android:label="@string/title_customers"
+        tools:layout="@layout/fragment_customer_list" />
+
+    <fragment
+        android:id="@+id/customerEditFragment"
+        android:name="com.businessmanager.ui.customer.CustomerEditFragment"
+        android:label="@string/title_add_customer"
+        tools:layout="@layout/fragment_customer_edit">
+        <argument android:name="customerId" android:defaultValue="0L" app:argType="long" />
+        <!-- true = after saving a NEW customer, return its id to the previous screen -->
+        <argument android:name="returnResult" android:defaultValue="false" app:argType="boolean" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/customerDetailFragment"
+        android:name="com.businessmanager.ui.customer.CustomerDetailFragment"
+        android:label="@string/title_customer_profile"
+        tools:layout="@layout/fragment_customer_detail">
+        <argument android:name="customerId" app:argType="long" />
+    </fragment>
+
+    <!-- ===== Quotations & invoices (one shared editor screen) ===== -->
+    <fragment
+        android:id="@+id/quotationEditFragment"
+        android:name="com.businessmanager.ui.document.DocumentEditFragment"
+        android:label="@string/title_new_quotation"
+        tools:layout="@layout/fragment_quotation_edit">
+        <argument android:name="mode" android:defaultValue="quotation" app:argType="string" />
+        <argument android:name="quotationId" android:defaultValue="0L" app:argType="long" />
+        <argument android:name="customerId" android:defaultValue="0L" app:argType="long" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/quotationDetailFragment"
+        android:name="com.businessmanager.ui.quotation.QuotationDetailFragment"
+        android:label="@string/title_quotation"
+        tools:layout="@layout/fragment_quotation_detail">
+        <argument android:name="quotationId" app:argType="long" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/invoiceEditFragment"
+        android:name="com.businessmanager.ui.document.DocumentEditFragment"
+        android:label="@string/title_new_invoice"
+        tools:layout="@layout/fragment_quotation_edit">
+        <argument android:name="mode" android:defaultValue="invoice" app:argType="string" />
+        <argument android:name="invoiceId" android:defaultValue="0L" app:argType="long" />
+        <argument android:name="customerId" android:defaultValue="0L" app:argType="long" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/invoiceDetailFragment"
+        android:name="com.businessmanager.ui.invoice.InvoiceDetailFragment"
+        android:label="@string/title_invoice"
+        tools:layout="@layout/fragment_invoice_detail">
+        <argument android:name="invoiceId" app:argType="long" />
+    </fragment>
+
+    <!-- ===== Payments ===== -->
+    <fragment
+        android:id="@+id/paymentEditFragment"
+        android:name="com.businessmanager.ui.payment.PaymentEditFragment"
+        android:label="@string/title_record_payment"
+        tools:layout="@layout/fragment_payment_edit">
+        <argument android:name="paymentId" android:defaultValue="0L" app:argType="long" />
+        <argument android:name="invoiceId" android:defaultValue="0L" app:argType="long" />
+        <argument android:name="customerId" android:defaultValue="0L" app:argType="long" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/paymentListFragment"
+        android:name="com.businessmanager.ui.payment.PaymentListFragment"
+        android:label="@string/title_payments"
+        tools:layout="@layout/fragment_list_screen" />
+
+    <!-- filter: 0 all pending, 1 due today, 2 overdue, 3 partially paid, 4 upcoming, 5 paid -->
+    <fragment
+        android:id="@+id/pendingPaymentsFragment"
+        android:name="com.businessmanager.ui.payment.PendingPaymentsFragment"
+        android:label="@string/title_pending_payments"
+        tools:layout="@layout/fragment_list_screen">
+        <argument android:name="filter" android:defaultValue="0" app:argType="integer" />
+    </fragment>
+
+    <!-- ===== Expenses, purchases, suppliers, inventory ===== -->
+    <fragment
+        android:id="@+id/expenseEditFragment"
+        android:name="com.businessmanager.ui.expense.ExpenseEditFragment"
+        android:label="@string/title_add_expense"
+        tools:layout="@layout/fragment_expense_edit">
+        <argument android:name="expenseId" android:defaultValue="0L" app:argType="long" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/purchaseEditFragment"
+        android:name="com.businessmanager.ui.purchase.PurchaseEditFragment"
+        android:label="@string/title_add_purchase"
+        tools:layout="@layout/fragment_purchase_edit">
+        <argument android:name="purchaseId" android:defaultValue="0L" app:argType="long" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/supplierListFragment"
+        android:name="com.businessmanager.ui.purchase.SupplierListFragment"
+        android:label="@string/title_suppliers"
+        tools:layout="@layout/fragment_list_screen" />
+
+    <fragment
+        android:id="@+id/supplierEditFragment"
+        android:name="com.businessmanager.ui.purchase.SupplierEditFragment"
+        android:label="@string/title_add_supplier"
+        tools:layout="@layout/fragment_supplier_edit">
+        <argument android:name="supplierId" android:defaultValue="0L" app:argType="long" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/inventoryFragment"
+        android:name="com.businessmanager.ui.purchase.InventoryFragment"
+        android:label="@string/title_inventory"
+        tools:layout="@layout/fragment_list_screen" />
+
+    <!-- ===== Common ===== -->
+    <fragment
+        android:id="@+id/pdfPreviewFragment"
+        android:name="com.businessmanager.ui.common.PdfPreviewFragment"
+        android:label="@string/title_pdf_preview"
+        tools:layout="@layout/fragment_pdf_preview">
+        <argument android:name="filePath" app:argType="string" />
+        <argument android:name="title" app:argType="string" />
+        <argument android:name="message" app:argType="string" />
+        <argument android:name="email" android:defaultValue="" app:argType="string" />
+    </fragment>
+
+    <!-- ===== Settings ===== -->
+    <fragment
+        android:id="@+id/businessProfileFragment"
+        android:name="com.businessmanager.ui.settings.BusinessProfileFragment"
+        android:label="@string/title_business_profile"
+        tools:layout="@layout/fragment_business_profile" />
+
+    <fragment
+        android:id="@+id/settingsFragment"
+        android:name="com.businessmanager.ui.settings.SettingsFragment"
+        android:label="@string/title_settings"
+        tools:layout="@layout/fragment_settings" />
+
+    <fragment
+        android:id="@+id/backupFragment"
+        android:name="com.businessmanager.ui.settings.BackupFragment"
+        android:label="@string/title_backup"
+        tools:layout="@layout/fragment_backup" />
+</navigation>
