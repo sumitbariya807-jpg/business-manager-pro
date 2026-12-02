@@ -91,7 +91,7 @@ public class DocumentLayoutTest {
         assertTrue(text.contains("2,000"));                          // carpet sq. ft. with grouping
         assertTrue(text.contains("Page 1 of 1"));
         assertTrue(text.contains("50% advance"));
-        assertTrue(text.contains("For Shree Mandap & Lighting"));     // signature on the same page
+        assertFalse(text.contains("Authorised Signatory"));           // quotations have no signatory box
         // The upgrade is NOT in the main item table: its row number restarts at 1 in the upgrade table.
         assertFalse(text.contains("Selected upgrades"));
     }
@@ -153,6 +153,7 @@ public class DocumentLayoutTest {
     @Test
     public void signatureImageMakesTallerBoxWithImageSlot() {
         DocumentData d = DocumentDataFactory.quotation(milanQuote(), milanItems(), milan(), profile(), false);
+        d.signatureFor = "Shree Mandap & Lighting"; // as on an invoice
         d.hasSignatureImage = true;
         List<PdfPage> pages = new DocumentLayout(FAKE).layout(d);
         PdfOp.Signature slot = null;
@@ -173,7 +174,14 @@ public class DocumentLayoutTest {
     public void signatureOnlyOnInvoicesNotQuotations() {
         DocumentData q = DocumentDataFactory.quotation(milanQuote(), milanItems(), milan(), profile(), false);
         org.junit.Assert.assertFalse(q.allowSignatureImage);
-        org.junit.Assert.assertNotNull(q.signatureFor); // the empty box for a hand signature stays
+        org.junit.Assert.assertNull(q.signatureFor); // no signatory box at all on quotations
+        for (PdfPage pg : new DocumentLayout(FAKE).layout(q)) {
+            for (PdfOp op : pg.ops) {
+                if (op instanceof PdfOp.Text) {
+                    org.junit.Assert.assertFalse(((PdfOp.Text) op).text.contains("Authorised Signatory"));
+                }
+            }
+        }
         Quotation accepted = milanQuote();
         accepted.status = com.businessmanager.data.entity.QuotationStatus.ACCEPTED;
         org.junit.Assert.assertFalse(DocumentDataFactory.quotation(accepted, milanItems(), milan(), profile(), false).allowSignatureImage);
