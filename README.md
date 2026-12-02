@@ -52,7 +52,7 @@ right-click `app/src/androidTest/java` → *Run* (20 device tests: database, mig
 * The 🗑 icon is also on every quotation / invoice screen and in the editor; each item line in the editor has its own 🗑.
 * Invoices without payments can be deleted (draft, unpaid or cancelled). With payments: delete the payments first, or cancel the invoice.
 * **Payment details** (bank / UPI) print only on invoices and on quotations marked **Accepted**.
-* **Signature:** ⋮ › Business profile › *Choose signature photo* → Save. The paper background is removed automatically and the signature prints above *Authorised Signatory* on quotations, invoices and receipts. It is included in backups.
+* **Signature:** ⋮ › Business profile › *Choose signature photo* → Save. The paper background is removed automatically and the signature prints above *Authorised Signatory* on invoices and receipts. Quotations keep an empty box for a hand signature. It is included in backups.
 
 ### Rental days (v1.2)
 * When an item's unit is **pcs**, the item dialog shows **Days**. Amount = quantity × rate × days (e.g. 50 chairs × Rs. 12 × 3 days = Rs. 1,800).

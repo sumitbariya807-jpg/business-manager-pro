@@ -88,6 +88,8 @@ public final class DocumentDataFactory {
             d.sections.add(new DocumentData.Section("Payment Details", p.bankDetails));
         }
         d.signatureFor = p != null && !p.businessName.isEmpty() ? p.businessName : null;
+        // Quotations are not signed; the signature appears once it becomes an invoice.
+        d.allowSignatureImage = false;
         return d;
     }
 

@@ -113,4 +113,9 @@ public final class DocumentData {
     public String signatureFor;
     /** A signature image is drawn in the signatory box (set by PdfService when one is saved). */
     public boolean hasSignatureImage;
+    /**
+     * Whether this kind of document may carry the saved signature. False for quotations: the
+     * signature is printed only once the work is confirmed (invoices and receipts).
+     */
+    public boolean allowSignatureImage = true;
 }

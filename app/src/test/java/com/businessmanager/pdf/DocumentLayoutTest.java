@@ -168,4 +168,15 @@ public class DocumentLayoutTest {
         org.junit.Assert.assertEquals("For 2 days (rate per day) · White covers", DocumentDataFactory.withDays("White covers", 2));
         org.junit.Assert.assertEquals("White covers", DocumentDataFactory.withDays("White covers", 1));
     }
+
+    @Test
+    public void signatureOnlyOnInvoicesNotQuotations() {
+        DocumentData q = DocumentDataFactory.quotation(milanQuote(), milanItems(), milan(), profile(), false);
+        org.junit.Assert.assertFalse(q.allowSignatureImage);
+        org.junit.Assert.assertNotNull(q.signatureFor); // the empty box for a hand signature stays
+        Quotation accepted = milanQuote();
+        accepted.status = com.businessmanager.data.entity.QuotationStatus.ACCEPTED;
+        org.junit.Assert.assertFalse(DocumentDataFactory.quotation(accepted, milanItems(), milan(), profile(), false).allowSignatureImage);
+        org.junit.Assert.assertTrue(new DocumentData().allowSignatureImage); // invoices / receipts default
+    }
 }

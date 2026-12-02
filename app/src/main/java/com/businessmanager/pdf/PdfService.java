@@ -80,7 +80,7 @@ public final class PdfService {
 
     private static RepoResult<File> write(Context ctx, DocumentData data, Bitmap logo, String number) {
         File out = PdfFiles.pdfFile(ctx, number);
-        Bitmap signature = data.signatureFor != null ? PdfFiles.loadSignature(ctx) : null;
+        Bitmap signature = data.signatureFor != null && data.allowSignatureImage ? PdfFiles.loadSignature(ctx) : null;
         data.hasSignatureImage = signature != null;
         try {
             new AndroidPdfWriter().signature(signature).write(data, logo, out);

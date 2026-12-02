@@ -626,7 +626,7 @@
     <string name="signature_none">No signature added</string>
     <string name="choose_signature">Choose signature photo</string>
     <string name="remove_signature">Remove</string>
-    <string name="signature_help">Sign on plain white paper with a dark pen, take a clear photo, and choose it here. The paper background is removed automatically. It is printed on quotations, invoices and receipts. Tap Save to keep it.</string>
+    <string name="signature_help">Sign on plain white paper with a dark pen, take a clear photo, and choose it here. The paper background is removed automatically. It is printed on invoices and payment receipts (not on quotations). Tap Save to keep it.</string>
     <string name="signature_failed">No signature found in that photo. Use a clear photo of a dark signature on white paper.</string>
     <!-- Rental days -->
     <string name="field_days">Days</string>
