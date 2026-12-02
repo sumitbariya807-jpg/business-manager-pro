@@ -61,4 +61,26 @@ public class MigrationTest {
         assertEquals(0, db.customerDao().count());
         db.close();
     }
+
+    @Test
+    public void migrate2To3AddsOneDayToExistingItems() throws Exception {
+        String name = "migration-2-3.db";
+        SupportSQLiteDatabase v2 = helper.createDatabase(name, 2);
+        v2.execSQL("INSERT INTO customers (id, name, phone, is_archived, created_at, updated_at) VALUES (1, 'Milan Tower', '9800000000', 0, 0, 0)");
+        v2.execSQL("INSERT INTO quotations (id, quotation_number, customer_id, quotation_date, status, subtotal_paise, "
+                + "discount_paise, tax_rate_bp, tax_paise, transport_type, transport_paise, additional_charges_paise, "
+                + "grand_total_paise, optional_unselected_paise, created_at, updated_at) VALUES (1, 'QT-2026-001', 1, 20000, "
+                + "'PENDING', 60000, 0, 0, 0, 'FREE', 0, 0, 60000, 0, 0, 0)");
+        v2.execSQL("INSERT INTO quotation_items (id, quotation_id, position, item_name, quantity_milli, unit, rate_paise, "
+                + "amount_paise, is_optional, is_selected) VALUES (1, 1, 0, 'Chairs', 50000, 'pcs', 1200, 60000, 0, 0)");
+        v2.close();
+
+        SupportSQLiteDatabase v3 = helper.runMigrationsAndValidate(name, 3, true, Migrations.MIGRATION_2_3);
+        try (Cursor c = v3.query("SELECT days, amount_paise FROM quotation_items WHERE id = 1")) {
+            assertTrue(c.moveToFirst());
+            assertEquals(1, c.getInt(0));        // existing items = 1 day
+            assertEquals(60000, c.getLong(1));   // amount unchanged
+        }
+        v3.close();
+    }
 }

@@ -72,4 +72,26 @@ public class BillCalculatorTest {
         assertThrows(IllegalArgumentException.class, () -> BillCalculator.calculate(
                 Collections.singletonList(SimpleLine.regular(-1, 100)), 0, 0, 0, 0));
     }
+
+    @Test
+    public void rentalDaysMultiplyTheLine() {
+        // 50 chairs × Rs. 12 per day × 3 days = Rs. 1,800
+        org.junit.Assert.assertEquals(180_000, BillCalculator.amount(50_000, 1_200, 3));
+        // 1 day (or a bad 0) is the plain qty × rate
+        org.junit.Assert.assertEquals(60_000, BillCalculator.amount(50_000, 1_200, 1));
+        org.junit.Assert.assertEquals(60_000, BillCalculator.amount(50_000, 1_200, 0));
+        // 2.5 pcs × Rs. 10.01 = 25.025 -> 25.03 per day, × 2 days = 50.06
+        org.junit.Assert.assertEquals(5_006, BillCalculator.amount(2_500, 1_001, 2));
+    }
+
+    @Test
+    public void totalsIncludeDays() {
+        java.util.List<BillCalculator.Line> lines = java.util.Arrays.asList(
+                new BillCalculator.SimpleLine(100_000, 1_500, false, false, 2),   // 100 chairs × 15 × 2 days = 3,000
+                BillCalculator.SimpleLine.regular(1_000, 500_000),             // mandap lot 5,000
+                new BillCalculator.SimpleLine(10_000, 20_000, true, false, 3));   // optional, not selected
+        BillCalculator.Totals t = BillCalculator.calculate(lines, 0, 0, 0, 0);
+        org.junit.Assert.assertEquals(800_000, t.subtotalPaise);
+        org.junit.Assert.assertEquals(600_000, t.optionalUnselectedPaise); // 10 × 200 × 3 days
+    }
 }

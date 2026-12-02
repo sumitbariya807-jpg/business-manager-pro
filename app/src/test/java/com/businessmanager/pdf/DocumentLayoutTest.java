@@ -161,4 +161,11 @@ public class DocumentLayoutTest {
         org.junit.Assert.assertTrue(slot.h >= 30); // enough room for a readable signature
         org.junit.Assert.assertTrue(slot.x + slot.w <= PdfPage.WIDTH);
     }
+
+    @Test
+    public void daysShownUnderItemName() {
+        org.junit.Assert.assertEquals("For 3 days (rate per day)", DocumentDataFactory.withDays(null, 3));
+        org.junit.Assert.assertEquals("For 2 days (rate per day) · White covers", DocumentDataFactory.withDays("White covers", 2));
+        org.junit.Assert.assertEquals("White covers", DocumentDataFactory.withDays("White covers", 1));
+    }
 }

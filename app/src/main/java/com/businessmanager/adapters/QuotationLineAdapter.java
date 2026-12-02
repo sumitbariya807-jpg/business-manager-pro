@@ -73,10 +73,10 @@ public class QuotationLineAdapter extends RecyclerView.Adapter<QuotationLineAdap
         QuotationItem it = items.get(position);
         h.name.setText(it.itemName);
         String calc = QuantityUtils.formatMilliGrouped(it.quantityMilli) + " " + it.unit + " × "
-                + MoneyUtils.format(it.ratePaise);
+                + MoneyUtils.format(it.ratePaise) + (it.days > 1 ? " × " + it.days + " days" : "");
         if (it.description != null && !it.description.isEmpty()) calc += "\n" + it.description;
         h.calc.setText(calc);
-        h.amount.setText(MoneyUtils.format(MoneyUtils.multiplyQuantity(it.quantityMilli, it.ratePaise)));
+        h.amount.setText(MoneyUtils.format(com.businessmanager.utils.BillCalculator.amount(it.quantityMilli, it.ratePaise, it.days)));
         h.optionalLabel.setVisibility(it.isOptional ? View.VISIBLE : View.GONE);
         h.amount.setAlpha(it.isOptional && !it.isSelected ? 0.5f : 1f);
 

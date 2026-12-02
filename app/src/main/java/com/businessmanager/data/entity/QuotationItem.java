@@ -50,6 +50,13 @@ public class QuotationItem {
     @ColumnInfo(name = "rate_paise")
     public long ratePaise;
 
+    /**
+     * Rental days (whole days, at least 1). Amount = quantity × rate × days.
+     * Shown for items charged per piece (unit "pcs"); other units keep 1.
+     */
+    @ColumnInfo(name = "days", defaultValue = "1")
+    public int days = 1;
+
     /** quantity x rate, rounded to the paisa. Recalculated on save. */
     @ColumnInfo(name = "amount_paise")
     public long amountPaise;

@@ -216,13 +216,14 @@ public class InvoiceRepository extends BaseRepository {
             require(!it.itemName.isEmpty(), "Every item needs a name");
             require(it.quantityMilli > 0, "Quantity of '" + it.itemName + "' must be more than zero");
             require(it.ratePaise >= 0, "Rate of '" + it.itemName + "' cannot be negative");
+            require(it.days >= 1 && it.days <= 3650, "Days of '" + it.itemName + "' must be between 1 and 3650");
         }
         if (inv.transportType == TransportType.NONE) {
             inv.transportPaise = 0;
         }
         List<BillCalculator.Line> lines = new ArrayList<>();
         for (InvoiceItem it : items) {
-            lines.add(BillCalculator.SimpleLine.regular(it.quantityMilli, it.ratePaise));
+            lines.add(new BillCalculator.SimpleLine(it.quantityMilli, it.ratePaise, false, false, it.days));
         }
         BillCalculator.Totals t = BillCalculator.calculate(lines, inv.discountPaise, inv.taxRateBp,
                 inv.transportPaise, inv.additionalChargesPaise);
@@ -242,7 +243,7 @@ public class InvoiceRepository extends BaseRepository {
             it.id = 0;
             it.invoiceId = invoiceId;
             it.position = i;
-            it.amountPaise = MoneyUtils.multiplyQuantity(it.quantityMilli, it.ratePaise);
+            it.amountPaise = BillCalculator.amount(it.quantityMilli, it.ratePaise, it.days);
         }
         db.invoiceDao().insertItems(items);
     }

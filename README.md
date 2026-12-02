@@ -54,6 +54,11 @@ right-click `app/src/androidTest/java` → *Run* (20 device tests: database, mig
 * **Payment details** (bank / UPI) print only on invoices and on quotations marked **Accepted**.
 * **Signature:** ⋮ › Business profile › *Choose signature photo* → Save. The paper background is removed automatically and the signature prints above *Authorised Signatory* on quotations, invoices and receipts. It is included in backups.
 
+### Rental days (v1.2)
+* When an item's unit is **pcs**, the item dialog shows **Days**. Amount = quantity × rate × days (e.g. 50 chairs × Rs. 12 × 3 days = Rs. 1,800).
+* The item line shows "50 pcs × Rs. 12.00 × 3 days", and the PDF shows "For 3 days (rate per day)" under the item name.
+* Existing quotations and invoices count as 1 day, so their totals do not change (database upgrade v2 → v3).
+
 ### How the money is calculated
 * All money is stored as whole **paise** (`long`), never `float`/`double`. Quantities are stored in thousandths.
 * **Revenue** = invoices issued in the period (not drafts, not cancelled), including GST charged. Quotations are never revenue.

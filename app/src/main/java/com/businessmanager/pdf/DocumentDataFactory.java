@@ -51,7 +51,7 @@ public final class DocumentDataFactory {
                 optional.add(it);
                 if (it.isSelected) selectedUpgrades += it.amountPaise;
             } else {
-                d.items.add(row(it.itemName, it.description, it.quantityMilli, it.unit, it.ratePaise, it.amountPaise, null));
+                d.items.add(row(it.itemName, it.description, it.quantityMilli, it.unit, it.ratePaise, it.amountPaise, null, it.days));
                 regular += it.amountPaise;
             }
         }
@@ -70,7 +70,7 @@ public final class DocumentDataFactory {
             d.optionalTitle = "OPTIONAL UPGRADES";
             d.optionalIntro = "These upgrades are optional. Only those marked \"Included\" are part of the Grand Total above.";
             for (QuotationItem it : optional) {
-                d.optionalItems.add(row(it.itemName, it.description, it.quantityMilli, it.unit, it.ratePaise,
+                d.optionalItems.add(rowDays(it.days, it.itemName, it.description, it.quantityMilli, it.unit, it.ratePaise,
                         it.amountPaise, it.isSelected ? "OPTIONAL UPGRADE - Included in Grand Total"
                                 : "OPTIONAL UPGRADE - Not included in Grand Total"));
             }
@@ -118,7 +118,7 @@ public final class DocumentDataFactory {
         if (inv.eventLocation != null) d.projectLines.add("Location: " + inv.eventLocation);
 
         for (InvoiceItem it : items) {
-            d.items.add(row(it.itemName, it.description, it.quantityMilli, it.unit, it.ratePaise, it.amountPaise, null));
+            d.items.add(row(it.itemName, it.description, it.quantityMilli, it.unit, it.ratePaise, it.amountPaise, null, it.days));
         }
         d.totals.add(new DocumentData.Pair("Subtotal", MoneyUtils.format(inv.subtotalPaise)));
         charges(d, inv.discountPaise, inv.taxRateBp, inv.taxPaise, inv.transportType, inv.transportPaise,
@@ -199,7 +199,7 @@ public final class DocumentDataFactory {
     static long totalWithAllUpgrades(Quotation q, List<QuotationItem> items) {
         List<BillCalculator.Line> lines = new ArrayList<>();
         for (QuotationItem it : items) {
-            lines.add(new BillCalculator.SimpleLine(it.quantityMilli, it.ratePaise, it.isOptional, true));
+            lines.add(new BillCalculator.SimpleLine(it.quantityMilli, it.ratePaise, it.isOptional, true, it.days));
         }
         return BillCalculator.calculate(lines, q.discountPaise, q.taxRateBp, q.transportPaise,
                 q.additionalChargesPaise).grandTotalPaise;
@@ -241,7 +241,23 @@ public final class DocumentDataFactory {
     }
 
     static DocumentData.Row row(String name, String desc, long qtyMilli, String unit, long rate, long amount, String note) {
-        return new DocumentData.Row(name, desc, QuantityUtils.formatMilliGrouped(qtyMilli), unit,
+        return row(name, desc, qtyMilli, unit, rate, amount, note, 1);
+    }
+
+    /** With rental days: "For 3 days (rate per day)" is shown under the item name. */
+    static DocumentData.Row row(String name, String desc, long qtyMilli, String unit, long rate, long amount, String note, int days) {
+        return new DocumentData.Row(name, withDays(desc, days), QuantityUtils.formatMilliGrouped(qtyMilli), unit,
                 MoneyUtils.formatPlain(rate), MoneyUtils.formatPlain(amount), note);
+    }
+
+    private static DocumentData.Row rowDays(int days, String name, String desc, long qtyMilli, String unit, long rate,
+                                            long amount, String note) {
+        return row(name, desc, qtyMilli, unit, rate, amount, note, days);
+    }
+
+    static String withDays(String desc, int days) {
+        if (days <= 1) return desc;
+        String d = "For " + days + " days (rate per day)";
+        return desc == null || desc.trim().isEmpty() ? d : d + " · " + desc;
     }
 }

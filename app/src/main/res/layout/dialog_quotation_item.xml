@@ -99,6 +99,26 @@
                     android:inputType="numberDecimal" />
             </com.google.android.material.textfield.TextInputLayout>
 
+            <!-- Rental days: shown when the unit is pcs (amount = qty × rate × days) -->
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/til_days"
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:hint="@string/field_days"
+                android:visibility="gone"
+                app:helperText="@string/field_days_help"
+                app:prefixText="×">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/et_days"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="number"
+                    android:maxLength="4" />
+            </com.google.android.material.textfield.TextInputLayout>
+
         <TextView
             android:id="@+id/tv_amount_preview"
             android:layout_width="match_parent"

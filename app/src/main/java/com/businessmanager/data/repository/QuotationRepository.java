@@ -76,6 +76,7 @@ public class QuotationRepository extends BaseRepository {
             require(!it.itemName.isEmpty(), "Every item needs a name");
             require(it.quantityMilli > 0, "Quantity of '" + it.itemName + "' must be more than zero");
             require(it.ratePaise >= 0, "Rate of '" + it.itemName + "' cannot be negative");
+            require(it.days >= 1 && it.days <= 3650, "Days of '" + it.itemName + "' must be between 1 and 3650");
             if (!it.isOptional) {
                 it.isSelected = false;
                 hasRegular = true;
@@ -257,6 +258,7 @@ public class QuotationRepository extends BaseRepository {
                 ii.quantityMilli = qi.quantityMilli;
                 ii.unit = qi.unit;
                 ii.ratePaise = qi.ratePaise;
+                ii.days = qi.days;
                 items.add(ii);
             }
             long invoiceId = new InvoiceRepository(db).insertNewInTx(inv, items);
@@ -275,7 +277,7 @@ public class QuotationRepository extends BaseRepository {
     }
 
     static BillCalculator.Line lines(QuotationItem it) {
-        return new BillCalculator.SimpleLine(it.quantityMilli, it.ratePaise, it.isOptional, it.isSelected);
+        return new BillCalculator.SimpleLine(it.quantityMilli, it.ratePaise, it.isOptional, it.isSelected, it.days);
     }
 
     private static Quotation copyHeader(Quotation s) {
@@ -304,6 +306,7 @@ public class QuotationRepository extends BaseRepository {
         it.quantityMilli = s.quantityMilli;
         it.unit = s.unit;
         it.ratePaise = s.ratePaise;
+        it.days = s.days;
         it.isOptional = s.isOptional;
         it.isSelected = s.isSelected;
         return it;

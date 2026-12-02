@@ -244,6 +244,7 @@ public class InvoiceDetailFragment extends Fragment {
             q.quantityMilli = ii.quantityMilli;
             q.unit = ii.unit;
             q.ratePaise = ii.ratePaise;
+            q.days = ii.days;
             lines.add(q);
         }
         itemsAdapter.setItems(lines);

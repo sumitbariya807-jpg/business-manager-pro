@@ -67,7 +67,7 @@ import com.businessmanager.data.entity.Supplier;
                 Reminder.class,
                 AuditLog.class
         },
-        version = 2,
+        version = 3,
         exportSchema = true
 )
 public abstract class AppDatabase extends RoomDatabase {
@@ -77,7 +77,7 @@ public abstract class AppDatabase extends RoomDatabase {
     private static volatile AppDatabase instance;
 
     /** Database schema version, written into backups (keep equal to version above). */
-    public static final int SCHEMA_VERSION = 2;
+    public static final int SCHEMA_VERSION = 3;
 
     /**
      * Closes the database so its file can be replaced (restore). The next getInstance()

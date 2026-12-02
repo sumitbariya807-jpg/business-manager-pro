@@ -29,6 +29,11 @@ public final class BillCalculator {
         boolean isOptional();
 
         boolean isSelected();
+
+        /** Rental days; amount = quantity × rate × days. */
+        default int days() {
+            return 1;
+        }
     }
 
     public static final class SimpleLine implements Line {
@@ -36,12 +41,18 @@ public final class BillCalculator {
         private final long ratePaise;
         private final boolean optional;
         private final boolean selected;
+        private final int days;
 
         public SimpleLine(long quantityMilli, long ratePaise, boolean optional, boolean selected) {
+            this(quantityMilli, ratePaise, optional, selected, 1);
+        }
+
+        public SimpleLine(long quantityMilli, long ratePaise, boolean optional, boolean selected, int days) {
             this.quantityMilli = quantityMilli;
             this.ratePaise = ratePaise;
             this.optional = optional;
             this.selected = selected;
+            this.days = days;
         }
 
         public static SimpleLine regular(long quantityMilli, long ratePaise) {
@@ -52,6 +63,7 @@ public final class BillCalculator {
         @Override public long ratePaise() { return ratePaise; }
         @Override public boolean isOptional() { return optional; }
         @Override public boolean isSelected() { return selected; }
+        @Override public int days() { return days; }
     }
 
     public static final class Totals {
@@ -81,7 +93,12 @@ public final class BillCalculator {
         if (line.quantityMilli() < 0 || line.ratePaise() < 0) {
             throw new IllegalArgumentException("Quantity and rate cannot be negative");
         }
-        return MoneyUtils.multiplyQuantity(line.quantityMilli(), line.ratePaise());
+        return amount(line.quantityMilli(), line.ratePaise(), line.days());
+    }
+
+    /** quantity × rate × days, rounded to the paisa (days below 1 count as 1). */
+    public static long amount(long quantityMilli, long ratePaise, int days) {
+        return Math.multiplyExact(MoneyUtils.multiplyQuantity(quantityMilli, ratePaise), (long) Math.max(1, days));
     }
 
     /**

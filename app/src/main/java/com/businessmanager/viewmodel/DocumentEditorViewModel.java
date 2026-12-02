@@ -167,6 +167,7 @@ public class DocumentEditorViewModel extends AndroidViewModel {
             it.quantityMilli = ii.quantityMilli;
             it.unit = ii.unit;
             it.ratePaise = ii.ratePaise;
+            it.days = ii.days;
             w.items.add(it);
         }
         w.quotation = q;
@@ -355,7 +356,7 @@ public class DocumentEditorViewModel extends AndroidViewModel {
         }
         List<BillCalculator.Line> lines = new ArrayList<>();
         for (QuotationItem it : items) {
-            lines.add(new BillCalculator.SimpleLine(it.quantityMilli, it.ratePaise, it.isOptional, it.isSelected));
+            lines.add(new BillCalculator.SimpleLine(it.quantityMilli, it.ratePaise, it.isOptional, it.isSelected, it.days));
         }
         try {
             totals.setValue(new TotalsState(BillCalculator.calculate(lines, draft.discountPaise, draft.taxRateBp,
@@ -382,6 +383,7 @@ public class DocumentEditorViewModel extends AndroidViewModel {
                 ii.quantityMilli = it.quantityMilli;
                 ii.unit = it.unit;
                 ii.ratePaise = it.ratePaise;
+                ii.days = it.days;
                 lines.add(ii);
             }
             AppExecutors.run(() -> inv.id == 0 ? invoices.createSync(inv, lines) : invoices.updateSync(inv, lines),
@@ -451,6 +453,7 @@ public class DocumentEditorViewModel extends AndroidViewModel {
         it.quantityMilli = s.quantityMilli;
         it.unit = s.unit;
         it.ratePaise = s.ratePaise;
+        it.days = s.days;
         it.isOptional = s.isOptional;
         it.isSelected = s.isSelected;
         return it;

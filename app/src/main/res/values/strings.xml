@@ -628,4 +628,9 @@
     <string name="remove_signature">Remove</string>
     <string name="signature_help">Sign on plain white paper with a dark pen, take a clear photo, and choose it here. The paper background is removed automatically. It is printed on quotations, invoices and receipts. Tap Save to keep it.</string>
     <string name="signature_failed">No signature found in that photo. Use a clear photo of a dark signature on white paper.</string>
+    <!-- Rental days -->
+    <string name="field_days">Days</string>
+    <string name="field_days_help">How many days the pieces are rented. Amount = quantity × rate × days.</string>
+    <string name="error_days">Enter days from 1 to 3650</string>
+    <string name="item_amount_preview_days">Amount: %1$s (%2$s × %3$d days)</string>
 </resources>

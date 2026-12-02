@@ -188,7 +188,16 @@ public final class Migrations {
         }
     };
 
+    /** v2 -> v3: rental days on quotation and invoice items (existing rows = 1 day, totals unchanged). */
+    public static final Migration MIGRATION_2_3 = new Migration(2, 3) {
+        @Override
+        public void migrate(@NonNull SupportSQLiteDatabase db) {
+            db.execSQL("ALTER TABLE `quotation_items` ADD COLUMN `days` INTEGER NOT NULL DEFAULT 1");
+            db.execSQL("ALTER TABLE `invoice_items` ADD COLUMN `days` INTEGER NOT NULL DEFAULT 1");
+        }
+    };
+
     public static final Migration[] ALL = new Migration[]{
-            MIGRATION_1_2
+            MIGRATION_1_2, MIGRATION_2_3
     };
 }
